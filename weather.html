@@ -99,6 +99,62 @@ async function getWeather() {
 map.on('click', e => {
     getWeatherByCoordinates(e.latlng.lat, e.latlng.lng);
 });
+
+// Get Current Weather and Forecast
+
+async function getWeatherByCoordinates(lat, lon) {
+    document.getElementById("locationResult").innerHTML = "Loading weather...";
+
+    try {
+        const url = `https://api.openweathermap.org/data/2.5/`;
+
+        const params = `lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+
+        // Current Weather
+
+        const response = await fetch(`${url}weather?${params}`);
+        if (!response.ok) throw new Error("Unable to retrieve weather.");
+
+        const data = await response.json();
+        const name = `${data.name}, ${data.sys.country}`;
+        const icon = data.weather[0].icon;
+        const description = data.weather[0].description;
+
+        document.getElementById("locationResult").innerHTML = `Location: ${name}`;
+
+        document.getElementById("weatherResult").innerHTML = `
+            <h2>Current Weather</h2>
+            <h3>${name}</h3>
+            <img src="https://openweathermap.org/img/wn/${icon}@2x.png">
+            <p>Temperature: ${data.main.temp} °C</p>
+            <p>Weather: ${description}</p>
+            <p>Humidity: ${data.main.humidity}%</p>
+            <p>Wind Speed: ${data.wind.speed} m/s</p>
+            <p>Coordinates: ${lat.toFixed(4)}, ${lon.toFixed(4)}</p>
+        `;
+
+        // Update Map Marker
+
+        if (marker) marker.setLatLng([lat, lon]);
+        else marker = L.marker([lat, lon]).addTo(map);
+
+        marker.bindPopup(`
+            <div class="popup-weather">
+                <h3>${name}</h3>
+                <img src="https://openweathermap.org/img/wn/${icon}@2x.png">
+                <h2>${data.main.temp} °C</h2>
+                <p>${description}</p>
+                <p>Humidity: ${data.main.humidity}%</p>
+            </div>
+        `).openPopup();
+
+        map.flyTo([lat, lon], 15);
+
+    } catch (error) {
+        document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
+        alert(error.message);
+    }
+}
 </script>
 
 </body>
