@@ -148,7 +148,30 @@ async function getWeatherByCoordinates(lat, lon) {
             </div>
         `).openPopup();
 
-        map.flyTo([lat, lon], 15);
+map.flyTo([lat, lon], 15);
+
+        // Five-Day Forecast
+
+        const forecastResponse = await fetch(`${url}forecast?${params}`);
+        if (!forecastResponse.ok) throw new Error("Unable to retrieve forecast.");
+
+        const forecastData = await forecastResponse.json();
+
+        document.getElementById("forecastResult").innerHTML = `
+            <h2>5-Day Weather Forecast</h2>
+            <div class="forecast-container">
+                ${forecastData.list.filter(item => item.dt_txt.includes("12:00:00")).map(item => `
+                    <div class="forecast-card">
+                        <h3>${new Date(item.dt_txt).toDateString()}</h3>
+                        <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png">
+                        <h2>${item.main.temp} °C</h2>
+                        <p>${item.weather[0].description}</p>
+                        <p>Humidity: ${item.main.humidity}%</p>
+                        <p>Wind: ${item.wind.speed} m/s</p>
+                    </div>
+                `).join('')}
+            </div>
+        `;
 
     } catch (error) {
         document.getElementById("locationResult").innerHTML = "Unable to load weather information.";
