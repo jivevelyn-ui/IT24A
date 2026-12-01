@@ -76,6 +76,7 @@ let marker;
 // Manual City Search
 
 async function getWeather() {
+    
     const city = prompt("Enter a city name:");
     if (!city) return;
 
@@ -93,7 +94,38 @@ async function getWeather() {
     } catch (error) {
         alert(error.message);
     }
+
+    
 }
+
+
+// Get Current GPS Location
+
+function getGPSLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation is not supported by your browser.");
+        return;
+    }
+
+    document.getElementById("locationResult").innerHTML =
+        "Getting your location...";
+
+    navigator.geolocation.getCurrentPosition(
+        position => {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            getWeatherByCoordinates(lat, lon);
+        },
+        error => {
+            alert("Unable to get your location: " + error.message);
+            document.getElementById("locationResult").innerHTML =
+                "GPS location unavailable.";
+        }
+    );
+}
+
+
 // Map Click
 
 map.on('click', e => {
