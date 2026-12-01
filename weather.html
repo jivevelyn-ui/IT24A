@@ -49,7 +49,29 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 <div id="forecastResult"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
 <script>
+
+const apiKey = "YOUR_OPENWEATHERMAP_API_KEY";
+
+// Initialize Map
+
+const map = L.map('map').setView([8.360, 124.868], 15);
+
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap'
+});
+
+const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri'
+});
+
+satellite.addTo(map);
+L.control.layers({ "OpenStreetMap": osm, "Satellite": satellite }).addTo(map);
+
+let marker;
 
 </script>
 
