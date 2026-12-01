@@ -19,6 +19,12 @@ body { font-family: Arial; margin: 20px; }
 button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 .popup-weather { text-align: center; }
 .popup-weather img { width: 60px; }
+
+
+@media (max-width: 700px) {
+    .container { flex-direction: column; }
+    #map { height: 400px; flex: none; }
+}
 </style>
 
 </head>
