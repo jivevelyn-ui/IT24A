@@ -53,7 +53,7 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 
 <script>
 
-const apiKey = "YOUR_OPENWEATHERMAP_API_KEY";
+const apiKey = "9a262c214ba051a758e71c562d21a2fe";
 
 // Initialize Map
 
@@ -73,6 +73,27 @@ L.control.layers({ "OpenStreetMap": osm, "Satellite": satellite }).addTo(map);
 
 let marker;
 
+// Manual City Search
+
+async function getWeather() {
+    const city = prompt("Enter a city name:");
+    if (!city) return;
+
+    try {
+        const response = await fetch(
+            `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`
+
+        );
+
+        if (!response.ok) throw new Error("City not found.");
+
+        const data = await response.json();
+        getWeatherByCoordinates(data.coord.lat, data.coord.lon);
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
 </script>
 
 </body>
