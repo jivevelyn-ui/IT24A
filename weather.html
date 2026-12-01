@@ -51,7 +51,6 @@ button { padding: 10px 15px; margin: 5px; cursor: pointer; }
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-
 <script>
 
 const apiKey = "9a262c214ba051a758e71c562d21a2fe";
@@ -60,7 +59,6 @@ let lastLat;
 let lastLon;
 
 // Initialize Map
-
 const map = L.map('map').setView([8.360, 124.868], 15);
 
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -111,7 +109,6 @@ async function getWeather() {
         alert(error.message);
     }
 
-    
 }
 async function loadSavedCity() {
     const city = localStorage.getItem("lastCity");
