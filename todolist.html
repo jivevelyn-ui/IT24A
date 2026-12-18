@@ -1,200 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Forecast App</title>
+    <title>Document</title>
 </head>
 <body>
+<h1> Todo list </h1>
+    <input type="text"
+        id="taskInput"
+        placeholder="Add a task"
+    />
+    <button onclick="addTask()">Add Task</button>
+    <ul id="tasklist">Your task go here ...</ul>
 
-    <h1>Weather Forecast Application</h1>
 
-    <h2>Select Location</h2>
+    <script>
 
-    <button onclick="getGPSLocation()">Use My GPS</button>
-    <button onclick="getWeather()">Manual Location</button>
+    function getTaskTest(){
+    const input = document.getElementById("taskInput");
+    const text = input.value.trim();
 
-    <p id="locationResult"></p>
-
-    <hr>
-
-    <div id="weatherResult"></div>
-
-    <div id="forecastResult"></div>
-
-    
-<script>
-
-    const apiKey = "9a262c214ba051a758e71c562d21a2fe";
-
-    async function getWeather() {
-
-        const city = prompt("Enter a city name");
-
-        if (!city) {
-            alert("No city entered");
-            return;
-        }
-
-        const url =
-            `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric`;
-
-        try {
-
-            const response = await fetch(url);
-
-            if (!response.ok) {
-                throw new Error("City not found");
-            }
-
-            const data = await response.json();
-
-            getWeatherByCoordinates(
-                data.coord.lat,
-                data.coord.lon
-            );
-
-        } catch (error) {
-
-            alert("Error: " + error.message);
-
-        }
-    }
-
-    function getGPSLocation() {
-
-        if (!navigator.geolocation) {
-            alert("Geolocation is not supported by your browser.");
-            return;
-        }
-
-        document.getElementById("locationResult").innerHTML =
-            "Getting your location...";
-
-        navigator.geolocation.getCurrentPosition(
-
-            function(position) {
-
-                const latitude = position.coords.latitude;
-                const longitude = position.coords.longitude;
-
-                getWeatherByCoordinates(latitude, longitude);
-
-            },
-
-            function(error) {
-
-                document.getElementById("locationResult").innerHTML = "";
-
-                alert("GPS Error: " + error.message);
-
-            }
-
-        );
-    }
-
-    async function getWeatherByCoordinates(latitude, longitude) {
-
-        const weatherUrl =
-            `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=${apiKey}&units=metric`;
-
-        const forecastUrl =
-            `https://api.openweathermap.org/data/2.5/forecast?lat=${latitude}&lon=${longitude}&appid=${apiKey}&units=metric`;
-
-        try {
-
-            const weatherResponse = await fetch(weatherUrl);
-
-            if (!weatherResponse.ok) {
-                throw new Error("Unable to retrieve weather");
-            }
-
-            const data = await weatherResponse.json();
-
-            document.getElementById("locationResult").innerHTML =
-                `Location: ${data.name}, ${data.sys.country}`;
-
-            document.getElementById("weatherResult").innerHTML = `
-
-                <h2>Current Weather</h2>
-
-                <h3>${data.name}, ${data.sys.country}</h3>
-
-                <img src="https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png">
-
-                <p>Temperature: ${data.main.temp} °C</p>
-
-                <p>Weather: ${data.weather[0].description}</p>
-
-                <p>Humidity: ${data.main.humidity}%</p>
-
-                <p>Wind Speed: ${data.wind.speed} m/s</p>
-
-            `;
-
-const forecastResponse = await fetch(forecastUrl);
-
-if (!forecastResponse.ok) {
-    throw new Error("Unable to retrieve forecast");
+    console.log("The input value is: " + input.value);
+    return text;
 }
-const forecastData = await forecastResponse.json();
 
-const forecastResult =
-    document.getElementById("forecastResult");
+function addTask(){
+    const taskText = getTaskTest();
+    addTaskItem(taskText);
+    
+}
 
-forecastResult.innerHTML = `
-    <h2>5-Day Weather Forecast</h2>
-`;
-forecastData.list
-    .filter(item => item.dt_txt.includes("12:00:00"))
-    .forEach(item => {
+function addTaskItem(taskText){
+    const li = document.createElement("li");
+    const taskSpan = document.createElement("span");
+    taskSpan.textContent = taskText;
+    li.appendChild(taskSpan);
 
-        forecastResult.innerHTML += `
-            <hr>
+    document.getElementById("tasklist").appendChild(li);
 
-            <h3>${item.dt_txt}</h3>
+    // call createDoneButton
+    const doneButton = createDoneButton(li);
+    li.appendChild(doneButton);
 
-            <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png"
-                 alt="${item.weather[0].description}">
+    // call createEditButton
 
-            <p>Temperature: ${item.main.temp} °C</p>
+const editButton = createEditButton(li, taskSpan);
+    li.appendChild(editButton);
 
-            <p>Weather: ${item.weather[0].description}</p>
+//call createDeleteButton
+    const deleteButton = createDeleteButton(li);
+    li.appendChild(deleteButton);
 
-            <p>Humidity: ${item.main.humidity}%</p>
 
-            <p>Wind Speed: ${item.wind.speed} m/s</p>
-        `;
-    });
-            forecastData.list
-                .filter(item => item.dt_txt.includes("12:00:00"))
-                .forEach(item => {
+}
 
-                    forecastResult.innerHTML += `
-                        <hr>
+function createDoneButton(li){   
+    const doneButton = document.createElement("button");
+    doneButton.textContent = "Done";
 
-                        <h3>${item.dt_txt}</h3>
+    doneButton.onclick = () => {
+        console.log(11);
+        li.classList.add("done");
+        const buttons = li.querySelectorAll("button");
 
-                        <img src="https://openweathermap.org/img/wn/${item.weather[0].icon}@2x.png">
+        buttons.forEach((button) => {
+            button.disabled = true;
+        });
 
-                        <p>Temperature: ${item.main.temp} °C</p>
+        console.log("Task completed: ", li.textContent, Date.now());
+    };
+    return doneButton;
+    
+}
 
-                        <p>Weather: ${item.weather[0].description}</p>
+function createEditButton(li, taskSpan) {
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+    editButton.style.marginLeft = "8px";
+    editButton.onclick = () => handedClick(li);
 
-                        <p>Humidity: ${item.main.humidity}%</p>
+    return editButton;
+}
 
-                        <p>Wind Speed: ${item.wind.speed} m/s</p>
+function handedClick(li){
+    const currentText = li.firstChild.textContent.trim();
+    const newText = prompt("Edit your task:", currentText);
 
-                    `;
+    if (newText !== null && newText.trim() !== "") {
+        li.firstChild.textContent = newText.trim();
+        alert(" Updated task");
 
-                });
-
-        } catch (error) {
-
-            alert("Error: " + error.message);
-        }
+    } else {
+        alert(" No changes made.");
     }
+}
+
+function createDeleteButton(li) {
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.style.marginLeft = "8px";
+    deleteButton.onclick = () => handleDeleteClick(li); 
+        
+    return deleteButton;
+}
+
+function handleDeleteClick(li){
+    li.remove();
+    alert("Task deleted.");
+
+
+}
 </script>
-</body>
+
+</body> 
 </html>
